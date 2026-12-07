@@ -1,8 +1,10 @@
 # AFWeb — Audio Filter Web
 
-Draw time-varying **high-pass**, **low-pass** and **notch** filters directly on an audio file's spectrogram, preview the result, A/B it, and export a WAV.
+Draw time-varying **high-pass**, **low-pass**, **notch** and **band-pass** filters directly on an audio file's spectrogram, preview the result, A/B it, and export a WAV.
 
 **Try it:** https://ellisgl.github.io/AFWeb/ (or [with the demo signal](https://ellisgl.github.io/AFWeb/#demo))
+
+![AFWeb isolating a birdcall: three band-pass curves tracking the call's pitch, everything else cut](docs/screenshot.png)
 
 No build step, no dependencies: open `index.html` in a browser (works from `file://`).
 Open `index.html#demo` to start with a generated test signal and example curves.
@@ -60,3 +62,7 @@ Tip: set Display → Analysis size to 8192 to see low, closely spaced harmonics 
 The processing **FFT size** sets the trade-off: larger sizes give finer frequency resolution (narrow notches work better), smaller sizes track fast-moving cutoffs more closely.
 
 Note: the browser decodes audio at the audio device's sample rate, so files at other rates are resampled on load and exported at that rate.
+
+## License
+
+[BSD 3-Clause](LICENSE)
