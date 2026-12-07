@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AFWeb — Audio Filter Web</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="group">
+      <button id="btnOpen" title="Open audio file (or drop one on the window)">Open audio…</button>
+      <input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a" hidden>
+    </div>
+    <div class="group transport">
+      <button id="btnPlay" class="primary" title="Play / pause (Space)" disabled>▶ Play</button>
+      <button id="btnStop" title="Stop and return to start" disabled>■</button>
+      <div class="seg" title="What you hear (B toggles)">
+        <button id="monA" data-mon="original">Original</button>
+        <button id="monB" data-mon="filtered" class="on">Filtered</button>
+      </div>
+      <span id="timeReadout" class="mono">0:00.000 / 0:00.000</span>
+    </div>
+    <div class="group">
+      <button id="btnApply" title="Render the filtered audio" disabled>Apply</button>
+      <label class="chk" title="Re-render automatically after each edit"><input id="autoApply" type="checkbox" checked> auto</label>
+      <div id="progress" class="progress hidden"><div></div></div>
+    </div>
+    <div class="group right">
+      <button id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
+      <button id="btnRedo" title="Redo (Ctrl+Shift+Z)">↷</button>
+      <button id="btnExport" title="Export filtered audio as WAV" disabled>Export WAV</button>
+      <select id="exportBits" title="Export format">
+        <option value="16">16-bit PCM</option>
+        <option value="32">32-bit float</option>
+      </select>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <section>
+      <h2>Filters</h2>
+      <div class="addrow grid2">
+        <button data-add="highpass">+ High-pass</button>
+        <button data-add="lowpass">+ Low-pass</button>
+        <button data-add="notch">+ Notch</button>
+        <button data-add="bandpass" title="Keep only a band (and its harmonics) along a line; everything else is cut">+ Band-pass</button>
+      </div>
+      <div id="filterList"></div>
+      <div class="addrow">
+        <button id="btnSave" title="Save filter curves to a JSON file">Save curves</button>
+        <button id="btnLoad" title="Load filter curves from a JSON file">Load curves</button>
+        <input id="curveInput" type="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    <section>
+      <h2>Display</h2>
+      <label class="row">Frequency axis
+        <select id="scale"><option value="log">Logarithmic</option><option value="lin">Linear</option></select>
+      </label>
+      <label class="row">Analysis size
+        <select id="specN">
+          <option>1024</option><option selected>2048</option><option>4096</option><option>8192</option>
+        </select>
+      </label>
+      <label class="row">Dynamic range <input id="range" type="range" min="30" max="140" value="90"><span id="rangeVal" class="val">90 dB</span></label>
+      <label class="row">Brightness <input id="bright" type="range" min="-40" max="40" value="0"><span id="brightVal" class="val">0 dB</span></label>
+      <label class="chk"><input id="preview" type="checkbox" checked> Show filtering on spectrogram</label>
+      <label class="chk"><input id="shade" type="checkbox" checked> Shade removed regions</label>
+    </section>
+
+    <section>
+      <h2>Processing</h2>
+      <label class="row">FFT size
+        <select id="procN">
+          <option>1024</option><option>2048</option><option selected>4096</option><option>8192</option><option>16384</option>
+        </select>
+      </label>
+      <p class="muted">Larger = sharper, narrower notches; smaller = faster tracking of moving cutoffs.</p>
+    </section>
+
+    <section class="help">
+      <h2>Controls</h2>
+      <dl>
+        <dt>Click</dt><dd>add a point to the selected filter</dd>
+        <dt>Drag point</dt><dd>move it</dd>
+        <dt>Shift + drag</dt><dd>draw a freehand curve</dd>
+        <dt>Ctrl + drag point</dt><dd>band width at that point (up = wider) · also [ ]</dd>
+        <dt>Right-click / Del</dt><dd>delete point</dd>
+        <dt>Click a line</dt><dd>select that filter</dd>
+        <dt>Track pitch</dt><dd>snap a rough notch/band-pass line to the real pitch</dd>
+        <dt>Wheel</dt><dd>zoom time · Shift+wheel: zoom frequency</dd>
+        <dt>Right/middle drag</dt><dd>pan</dd>
+        <dt>Click time ruler</dt><dd>set play position</dd>
+        <dt>Space · Home · B · F</dt><dd>play/pause · go to start · A/B · fit view</dd>
+      </dl>
+    </section>
+  </aside>
+
+  <main id="stage">
+    <canvas id="canvas"></canvas>
+    <div id="empty" class="empty">
+      <div>
+        <h1>AFWeb <span class="muted" style="font-size:15px;font-weight:400">Audio Filter Web</span></h1>
+        <p>Load an audio file, then draw high-pass, low-pass and notch cutoff lines directly on its spectrogram.</p>
+        <p><button id="btnOpen2" class="primary">Open audio file…</button> <button id="btnDemo">Generate test signal</button></p>
+        <p class="muted">…or drop an audio file anywhere on this window.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="status">
+    <span id="status">No audio loaded</span>
+    <span id="hover" class="mono"></span>
+  </footer>
+
+  <script src="js/dsp.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

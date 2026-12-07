@@ -1,0 +1,11 @@
+# Local audio files
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
