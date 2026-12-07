@@ -2,6 +2,8 @@
 
 Draw time-varying **high-pass**, **low-pass** and **notch** filters directly on an audio file's spectrogram, preview the result, A/B it, and export a WAV.
 
+**Try it:** https://ellisgl.github.io/AFWeb/ (or [with the demo signal](https://ellisgl.github.io/AFWeb/#demo))
+
 No build step, no dependencies: open `index.html` in a browser (works from `file://`).
 Open `index.html#demo` to start with a generated test signal and example curves.
 
